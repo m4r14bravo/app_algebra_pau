@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álgebra PAU · 2º Bachillerato</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,700;1,300&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});window._katexReady=true;"></script>
+<style>
+:root{
+  --bg:#0d0f14; --surf:#13151c; --surf2:#191c26; --bd:#252836; --bd2:#333750;
+  --acc:#06b6d4; --acc2:#22d3ee;
+  --ok:#22c55e; --warn:#f59e0b; --err:#f87171;
+  --text:#e4e8f0; --muted:#7280a0;
+  --mono:'DM Mono',monospace; --sans:'DM Sans',sans-serif; --serif:'Fraunces',serif;
+  --r:12px; --r2:8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.65;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;z-index:0;
+  background:radial-gradient(ellipse 70% 50% at 10% 5%,rgba(6,182,212,.06) 0%,transparent 60%),
+             radial-gradient(ellipse 60% 40% at 90% 90%,rgba(34,211,238,.04) 0%,transparent 60%);
+  pointer-events:none}
+.app{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 18px 80px}
+
+header{padding:32px 0 24px;border-bottom:1px solid var(--bd);margin-bottom:28px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.h-title{font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1.15;
+  background:linear-gradient(135deg,var(--text) 0%,var(--acc2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.h-sub{font-family:var(--mono);font-size:.73rem;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.stats-row{display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--surf2);border:1px solid var(--bd2);border-radius:20px;padding:.28rem .8rem;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.badge span{color:var(--acc2);font-weight:500}
+.progress-bar{height:2px;background:var(--bd);border-radius:2px;margin-bottom:24px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .4s ease}
+
+/* SELECTOR DE BLOQUE */
+.bloque-selector{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);padding:20px;margin-bottom:24px}
+.bloque-title{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px}
+.bloque-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.btn-bloque{background:var(--surf2);border:2px solid var(--bd);border-radius:var(--r);padding:14px 12px;cursor:pointer;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:5px}
+.btn-bloque:hover{border-color:var(--acc);background:rgba(6,182,212,.06);transform:translateY(-2px)}
+.btn-bloque.active{border-color:var(--acc);background:rgba(6,182,212,.1)}
+.bb-icon{font-size:1.4rem}
+.bb-label{font-size:.84rem;font-weight:600;color:var(--text)}
+.bb-sub{font-size:.71rem;color:var(--muted);font-family:var(--mono)}
+
+/* VIDEOS */
+.videos-section{margin-bottom:24px}
+.videos-toggle{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--bd);border-radius:var(--r2);color:var(--muted);font-family:var(--mono);font-size:.73rem;cursor:pointer;padding:7px 14px;letter-spacing:.04em;transition:all .2s}
+.videos-toggle:hover{border-color:var(--acc);color:var(--acc)}
+.videos-toggle svg{transition:transform .25s}
+.videos-toggle.open svg{transform:rotate(90deg)}
+.videos-grid{display:none;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.videos-grid.open{display:grid}
+.video-card{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.video-label{padding:8px 12px 6px;font-size:.72rem;color:var(--muted);font-family:var(--mono);border-bottom:1px solid var(--bd);line-height:1.4}
+.video-card iframe{width:100%;aspect-ratio:16/9;display:block;border:none}
+
+/* EJERCICIO */
+.ex-card{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;margin-bottom:20px;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.ex-header{padding:10px 16px;background:var(--surf2);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ex-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ex-num{font-family:var(--mono);font-size:.68rem;color:var(--acc);background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.25);border-radius:5px;padding:.18rem .5rem}
+.ex-tipo{font-size:.75rem;color:var(--muted)}
+.ex-año{font-family:var(--mono);font-size:.68rem;color:var(--warn);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:5px;padding:.18rem .5rem}
+.btn-nuevo{background:transparent;border:1px solid var(--bd);border-radius:var(--r2);color:var(--muted);font-size:.78rem;font-family:var(--sans);padding:.35rem .85rem;cursor:pointer;transition:all .2s}
+.btn-nuevo:hover{border-color:var(--acc);color:var(--acc)}
+.ex-body{padding:20px 18px;font-size:.9rem;line-height:1.9}
+.ex-body p{margin-bottom:.5rem}
+.katex{color:var(--text)!important;font-size:1.04em!important}
+.katex-display{margin:.35rem 0!important;overflow-x:auto}
+
+/* PREGUNTA PREVIA */
+.previa-section{background:var(--surf);border:1px solid rgba(245,158,11,.3);border-radius:var(--r);padding:18px;margin-bottom:18px;animation:fadeUp .3s ease}
+.previa-title{font-family:var(--mono);font-size:.72rem;color:var(--warn);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.previa-prompt{font-size:.85rem;color:var(--text);line-height:1.7;margin-bottom:14px}
+.previa-prompt em{color:var(--acc2);font-style:italic}
+
+/* V/F questions */
+.vf-container{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.vf-item{background:var(--surf2);border:1px solid var(--bd);border-radius:var(--r2);padding:12px 14px}
+.vf-enunciado{font-size:.84rem;line-height:1.6;margin-bottom:8px}
+.vf-options{display:flex;gap:8px;margin-bottom:8px}
+.btn-vf{background:var(--surf);border:1.5px solid var(--bd2);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:.78rem;font-weight:600;padding:.32rem .9rem;cursor:pointer;transition:all .18s}
+.btn-vf:hover{border-color:var(--acc2)}
+.btn-vf.selected-v{border-color:var(--ok);background:rgba(34,197,94,.1);color:var(--ok)}
+.btn-vf.selected-f{border-color:var(--err);background:rgba(248,113,113,.1);color:var(--err)}
+.vf-justif{width:100%;background:var(--surf);border:1px solid var(--bd2);border-radius:6px;color:var(--text);font-family:var(--sans);font-size:.82rem;padding:.4rem .7rem;outline:none;resize:none;min-height:52px;transition:border-color .2s}
+.vf-justif:focus{border-color:var(--acc)}
+.vf-justif::placeholder{color:var(--muted)}
+
+/* open question */
+.previa-input{width:100%;background:var(--surf2);border:1px solid var(--bd2);border-radius:var(--r2);color:var(--text);font-family:var(--sans);font-size:.85rem;padding:.55rem .9rem;outline:none;resize:none;min-height:70px;margin-bottom:10px;transition:border-color .2s}
+.previa-input:focus{border-color:var(--acc)}
+.previa-input::placeholder{color:var(--muted)}
+
+.btn-evaluar-previa{background:var(--acc);color:#fff;border:none;border-radius:var(--r2);padding:.48rem 1.1rem;font-size:.83rem;font-family:var(--sans);font-weight:600;cursor:pointer;transition:all .2s}
+.btn-evaluar-previa:hover:not(:disabled){background:var(--acc2);transform:translateY(-1px)}
+.btn-evaluar-previa:disabled{opacity:.35;cursor:not-allowed}
+.previa-feedback{margin-top:12px;border-radius:var(--r2);padding:12px 14px;font-size:.83rem;line-height:1.7;display:none}
+.previa-feedback.ok{background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.25);color:var(--text)}
+.previa-feedback.err{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.25);color:var(--text)}
+.btn-continuar{margin-top:10px;background:var(--ok);color:#081a0e;border:none;border-radius:var(--r2);padding:.45rem 1rem;font-size:.83rem;font-family:var(--sans);font-weight:700;cursor:pointer;transition:all .2s;display:none}
+.btn-continuar:hover{background:#16a34a}
+
+/* CHAT */
+.chat-area{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.msg{border-radius:var(--r);padding:12px 15px;font-size:.86rem;line-height:1.8;animation:fadeUp .25s ease}
+.msg-alumno{background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.2);margin-left:2rem}
+.msg-alumno::before{content:'Tú';display:block;font-size:.68rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.35rem;font-family:var(--mono)}
+.msg-ia{background:var(--surf2);border:1px solid var(--bd);margin-right:2rem}
+.msg-ia::before{content:'Tutora';display:block;font-size:.68rem;font-weight:600;color:var(--acc2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.35rem;font-family:var(--mono)}
+
+/* INPUT CHAT */
+.input-section{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;transition:border-color .2s;margin-bottom:16px;display:none}
+.input-section:focus-within{border-color:var(--acc)}
+.input-label{padding:.7rem 1.1rem 0;font-size:.7rem;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+textarea{width:100%;background:transparent;border:none;outline:none;color:var(--text);font-family:var(--sans);font-size:.88rem;line-height:1.6;padding:.5rem 1.1rem .7rem;resize:none;min-height:76px}
+textarea::placeholder{color:var(--muted)}
+.input-actions{padding:.65rem .85rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;border-top:1px solid var(--bd);background:var(--surf2)}
+.input-hint{font-size:.72rem;color:var(--muted)}
+.btn-mic{background:transparent;border:1px solid var(--bd);border-radius:var(--r2);color:var(--muted);width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0}
+.btn-mic:hover{border-color:var(--acc2);color:var(--acc2)}
+.btn-mic.grabando{border-color:var(--err);color:var(--err);background:rgba(248,113,113,.1);animation:pulsoMic 1s infinite}
+@keyframes pulsoMic{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,.4)}50%{box-shadow:0 0 0 6px rgba(248,113,113,0)}}
+.transcribiendo{font-size:.71rem;color:var(--muted);font-style:italic;padding:0 1.1rem .45rem}
+.btn-enviar{background:var(--acc);color:#fff;border:none;border-radius:var(--r2);padding:.5rem 1.1rem;font-size:.83rem;font-family:var(--sans);font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.35rem}
+.btn-enviar:hover:not(:disabled){background:var(--acc2);transform:translateY(-1px)}
+.btn-enviar:disabled{opacity:.35;cursor:not-allowed;transform:none}
+
+/* LOADING */
+.loading-dots{display:inline-flex;gap:4px;align-items:center;padding:.4rem 0}
+.loading-dots span{width:5px;height:5px;border-radius:50%;background:var(--acc2);animation:bounce 1.2s infinite ease-in-out}
+.loading-dots span:nth-child(2){animation-delay:.2s}
+.loading-dots span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+/* UPLOAD */
+.upload-section{background:var(--surf);border:1px solid rgba(34,197,94,.3);border-radius:var(--r);padding:16px;margin-bottom:16px;display:none;animation:fadeUp .35s ease}
+.upload-head{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.upload-title{font-size:.83rem;font-weight:600;color:var(--ok)}
+.upload-desc{font-size:.78rem;color:var(--muted);margin-bottom:12px}
+.upload-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn-add-photo{background:var(--surf2);border:1px solid var(--bd);border-radius:var(--r2);color:var(--muted);font-size:.78rem;padding:.35rem .8rem;cursor:pointer;transition:all .2s}
+.btn-add-photo:hover{border-color:var(--ok);color:var(--ok)}
+.btn-nuevo-ej{background:var(--surf2);border:1px solid var(--bd);border-radius:var(--r2);color:var(--muted);font-size:.78rem;padding:.35rem .8rem;cursor:pointer;transition:all .2s}
+.btn-nuevo-ej:hover{border-color:var(--acc);color:var(--acc)}
+#fileInput{display:none}
+.photos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:6px;margin:10px 0}
+.photos-grid:empty{margin:0}
+.photo-thumb{position:relative;border-radius:var(--r2);overflow:hidden;aspect-ratio:4/3;border:1px solid var(--bd)}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.remove-photo{position:absolute;top:3px;right:3px;background:rgba(0,0,0,.75);border:none;border-radius:50%;color:#fff;font-size:.6rem;width:18px;height:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.btn-corregir{width:100%;background:var(--ok);color:#081a0e;border:none;border-radius:var(--r2);padding:.6rem 1rem;font-size:.83rem;font-family:var(--sans);font-weight:700;cursor:pointer;transition:all .2s;display:none}
+.btn-corregir:hover:not(:disabled){background:#16a34a}
+.btn-corregir:disabled{opacity:.45;cursor:not-allowed}
+
+.alert{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.3);border-radius:var(--r2);padding:.7rem 1rem;font-size:.8rem;color:var(--warn);margin-top:.6rem;display:none}
+
+@media(max-width:600px){
+  header{flex-direction:column;align-items:flex-start}
+  .bloque-grid{grid-template-columns:1fr}
+  .msg-alumno{margin-left:0}
+  .msg-ia{margin-right:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <div>
+    <div class="h-title">Álgebra PAU · Extremadura</div>
+    <div class="h-sub">Matrices · Determinantes · Sistemas · 2º Bachillerato</div>
+  </div>
+  <div class="stats-row">
+    <div class="badge">Ejercicios: <span id="stat-hechos">0</span></div>
+    <div class="badge">Hoy: <span id="stat-peticiones">—</span>/300</div>
+  </div>
+</header>
+
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+<!-- SELECTOR DE BLOQUE -->
+<div class="bloque-selector" id="bloque-selector">
+  <div class="bloque-title">¿Qué bloque quieres practicar?</div>
+  <div class="bloque-grid">
+    <button class="btn-bloque" id="btn-bl-matrices" onclick="elegirBloque('matrices')">
+      <span class="bb-icon">🔢</span>
+      <span class="bb-label">Matrices</span>
+      <span class="bb-sub">21 ejercicios PAU</span>
+    </button>
+    <button class="btn-bloque" id="btn-bl-sistemas" onclick="elegirBloque('sistemas')">
+      <span class="bb-icon">⚖️</span>
+      <span class="bb-label">Sistemas</span>
+      <span class="bb-sub">14 ejercicios PAU</span>
+    </button>
+    <button class="btn-bloque" id="btn-bl-ambos" onclick="elegirBloque('ambos')">
+      <span class="bb-icon">🎲</span>
+      <span class="bb-label">Mezcla</span>
+      <span class="bb-sub">Todos los bloques</span>
+    </button>
+  </div>
+</div>
+
+<!-- VIDEOS (oculto hasta tener bloque) -->
+<div class="videos-section" id="videos-section" style="display:none">
+  <button class="videos-toggle" id="videos-toggle" onclick="toggleVideos()">
+    <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+    📽 Material de apoyo — vídeos
+  </button>
+  <div class="videos-grid" id="videos-grid"></div>
+</div>
+
+<!-- EJERCICIO -->
+<div class="ex-card" id="ex-card" style="display:none">
+  <div class="ex-header">
+    <div class="ex-meta">
+      <span class="ex-num" id="ex-num">#—</span>
+      <span class="ex-tipo" id="ex-tipo"></span>
+      <span class="ex-año" id="ex-año"></span>
+    </div>
+    <button class="btn-nuevo" id="btn-nuevo" onclick="nuevoEjercicio()">Otro ejercicio →</button>
+  </div>
+  <div class="ex-body" id="ex-body"></div>
+</div>
+
+<!-- PREGUNTA PREVIA -->
+<div class="previa-section" id="previa-section" style="display:none">
+  <div class="previa-title" id="previa-title">Antes de resolver…</div>
+  <div class="previa-prompt" id="previa-prompt"></div>
+  <div id="previa-input-area"></div>
+  <button class="btn-evaluar-previa" id="btn-evaluar-previa" onclick="evaluarPrevia()">
+    Evaluar respuesta →
+  </button>
+  <div class="previa-feedback" id="previa-feedback"></div>
+  <button class="btn-continuar" id="btn-continuar" onclick="continuarTrasPrevia()">
+    Continuar al ejercicio →
+  </button>
+</div>
+
+<!-- CHAT -->
+<div class="chat-area" id="chat-area"></div>
+
+<!-- INPUT CHAT -->
+<div class="input-section" id="input-section">
+  <div class="input-label">Describe tu planteamiento o escribe tu resolución</div>
+  <textarea id="strategy-input" rows="3" placeholder="Describe cómo vas a abordar el ejercicio…" onkeydown="keydownHandler(event)"></textarea>
+  <div class="input-actions">
+    <span class="input-hint">Shift+Enter para nueva línea</span>
+    <button class="btn-mic" id="btn-mic" title="Hablar" onclick="toggleMic()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 19v3M9 22h6"/></svg>
+    </button>
+    <button class="btn-enviar" id="btn-enviar" onclick="enviarMensaje()">
+      Enviar
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+  <div class="transcribiendo" id="transcribiendo"></div>
+</div>
+
+<!-- UPLOAD -->
+<div class="upload-section" id="upload-section">
+  <div class="upload-head"><span style="color:var(--ok)">✓</span><span class="upload-title" style="margin-left:6px">¿Quieres que corrija tu desarrollo completo?</span></div>
+  <p class="upload-desc">Sube una foto del ejercicio resuelto en papel para una corrección detallada.</p>
+  <div class="upload-actions">
+    <button class="btn-add-photo" id="btn-add-photo" onclick="document.getElementById('fileInput').click()">📷 Añadir foto</button>
+    <button class="btn-nuevo-ej" onclick="nuevoEjercicio()">→ Nuevo ejercicio</button>
+  </div>
+  <input type="file" id="fileInput" accept="image/*" multiple onchange="onFilesSelected(event)">
+  <div class="photos-grid" id="photos-grid"></div>
+  <button class="btn-corregir" id="btn-corregir" onclick="corregirFotos()">Enviar para corrección →</button>
+</div>
+
+<div class="alert" id="alert-limite">⚠️ Se ha alcanzado el límite de consultas de hoy. Vuelve mañana.</div>
+
+<script>
+const WORKER_URL = "https://ejerciciospau.m4r14bravo.workers.dev/";
+
+// ── BANCO DE EJERCICIOS ────────────────────────────────────────────────────
+// tipo: "inversa" | "rango" | "ecuacion_matricial" | "operaciones" | "sistemas"
+// Para sistemas siempre tipo:"sistemas"
+
+const EJERCICIOS_MATRICES = [
+  {
+    id:"M1", año:"Ext. 2025", tipo:"ecuacion_matricial",
+    enunciado:[
+      "Sean las matrices",
+      "$$A=\\begin{pmatrix}0&2&3\\\\2&3&5\\\\1&3&1\\end{pmatrix},\\quad B=\\begin{pmatrix}-1&0&1\\\\0&-1&1\\\\2&1&-3\\end{pmatrix}$$",
+      "a) Obtener la inversa de la matriz \\(A^t+I\\), donde \\(I\\) es la matriz identidad de orden 3.",
+      "b) Resolver la ecuación matricial \\(A^t X - I = 2B - X\\)."
+    ],
+    solucion:"a) \\((A^t+I)^{-1}=\\begin{pmatrix}-7&1&2\\\\5&-1&-1\\\\-2&1&0\\end{pmatrix}\\quad b)\\; X=\\begin{pmatrix}15&3&-22\\\\-9&-1&13\\\\2&-1&-2\\end{pmatrix}\\)"
+  },
+  {
+    id:"M2", año:"Ord. 2025", tipo:"operaciones",
+    enunciado:[
+      "Sean las matrices \\(A=\\begin{pmatrix}m&1\\\\0&-m\\end{pmatrix}\\) y \\(B=\\begin{pmatrix}0&-1\\\\0&2\\end{pmatrix}\\) con \\(m\\in\\mathbb{R}\\).",
+      "a) Calcular el valor de \\(m\\) para que se verifique la igualdad \\(A^2-A=B\\).",
+      "b) Calcular \\(m\\) para que la matriz \\(A+B-I\\) tenga inversa.",
+      "c) Para \\(m=2\\) obtener la inversa de \\(A+B-I\\)."
+    ],
+    solucion:"a) \\(m=1\\) b) La matriz \\(A+B-I\\) tiene inversa para cualquier \\(m\\neq 1\\) c) \\((A+B-I)^{-1}=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}\\)"
+  },
+  {
+    id:"M3", año:"Ext. 2024", tipo:"ecuacion_matricial",
+    enunciado:[
+      "Se consideran las matrices",
+      "$$A=\\begin{pmatrix}1&-1&0\\\\0&1&2\\\\-1&-1&0\\end{pmatrix},\\quad C=\\begin{pmatrix}0&1&-1\\\\3&0&-1\\end{pmatrix}$$",
+      "a) Calcular la inversa de la matriz \\(A+A^t\\). (1 punto)",
+      "b) Encontrar la matriz \\(X\\) que verifica \\(XA+XA^t=C\\). (1 punto)"
+    ],
+    solucion:"a) \\((A+A^t)^{-1}=\\begin{pmatrix}1/2&1/2&-1/2\\\\1/2&1/2&1/2\\\\-1/2&1/2&-3/2\\end{pmatrix}\\) b) \\(X=\\begin{pmatrix}1&0&2\\\\2&1&0\\end{pmatrix}\\)"
+  },
+  {
+    id:"M4", año:"Ord. 2024", tipo:"inversa",
+    enunciado:[
+      "Sea \\(b\\in\\mathbb{R}\\) y la matriz",
+      "$$A=\\begin{pmatrix}2&2b+1\\\\b+2&1&1\\\\1&1&b\\end{pmatrix}$$",
+      "a) Calcular los valores de \\(b\\) para los que \\(A\\) tiene inversa. (1 punto)",
+      "b) Hallar \\(A^{-1}\\) para el caso \\(b=0\\). (1 punto)"
+    ],
+    solucion:"a) \\(A\\) tiene inversa para todo \\(b\\neq -1\\) y \\(b\\neq 1\\). b) \\(A^{-1}=\\begin{pmatrix}-1&1&1\\\\1&-1&0\\\\1&0&-2\\end{pmatrix}\\)"
+  },
+  {
+    id:"M5", año:"Ord. 2024", tipo:"ecuacion_matricial",
+    enunciado:[
+      "Dadas las matrices",
+      "$$A=\\begin{pmatrix}1&0&1\\\\-1&1&0\\end{pmatrix},\\quad M=\\begin{pmatrix}a&0\\\\b&1\\\\a&-b&1\\end{pmatrix},\\quad N=\\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}$$",
+      "Hallar los valores de \\(a\\) y \\(b\\) para que el producto \\(A\\cdot M\\) sea igual a la inversa de la matriz \\(N\\). (2 puntos)"
+    ],
+    solucion:"\\(a=3\\) y \\(b=4\\)."
+  },
+  {
+    id:"M6", año:"Ext. 2023", tipo:"rango",
+    enunciado:[
+      "Estudiar el rango de la matriz \\(A-\\lambda\\cdot I\\) según los valores de \\(\\lambda\\in\\mathbb{R}\\), donde",
+      "$$A=\\begin{pmatrix}0&0&2\\\\1&0&1\\\\-1&0&3\\end{pmatrix}$$",
+      "e \\(I\\) es la matriz identidad de orden 3. (2 puntos)"
+    ],
+    solucion:"Si \\(\\lambda\\neq 0,\\,\\lambda\\neq 1\\) y \\(\\lambda\\neq 2\\) el rango es 3. Si \\(\\lambda=0\\), \\(\\lambda=1\\) o \\(\\lambda=2\\) el rango es 2."
+  },
+  {
+    id:"M7", año:"Ord. 2023", tipo:"ecuacion_matricial",
+    enunciado:[
+      "Encontrar la matriz \\(X\\) que verifica \\((A-3I)\\cdot X=2I\\), donde",
+      "$$A=\\begin{pmatrix}3&0&1\\\\0&0&0\\\\1&0&3\\end{pmatrix}$$",
+      "e \\(I\\) es la matriz identidad de orden 3. (2 puntos)"
+    ],
+    solucion:"\\(X=\\begin{pmatrix}0&0&2\\\\0&-2/3&0\\\\2&0&0\\end{pmatrix}\\)"
+  },
+  {
+    id:"M8", año:"Ord. 2023", tipo:"operaciones",
+    enunciado:[
+      "Determinar todos los números \\(x\\in\\mathbb{R}\\) para los que el determinante",
+      "$$\\begin{vmatrix}1&0&-1\\\\0&x&3\\\\4&1&-x\\end{vmatrix}$$",
+      "es mayor o igual que cero. (2 puntos)"
+    ],
+    solucion:"El determinante es mayor o igual que cero en el intervalo \\([1,3]\\)."
+  },
+  {
+    id:"M9", año:"Ext. 2022", tipo:"rango",
+    enunciado:[
+      "Sea la matriz \\(A=\\begin{pmatrix}0&2\\\\1&1\\end{pmatrix}\\).",
+      "a) Estudiar el rango de \\(A-\\lambda I\\) según los valores de \\(\\lambda\\in\\mathbb{R}\\). (1,5 puntos)",
+      "b) Para \\(\\lambda=2\\) solucionar el sistema \\(AX=\\lambda X\\), donde \\(X=\\begin{pmatrix}x\\\\y\\end{pmatrix}\\). (0,5 puntos)"
+    ],
+    solucion:"a) Si \\(\\lambda\\neq -1\\) y \\(\\lambda\\neq 2\\) el rango es 2. Si \\(\\lambda=-1\\) o \\(\\lambda=2\\) el rango es 1. b) \\(X=\\begin{pmatrix}t\\\\t\\end{pmatrix},\\;t\\in\\mathbb{R}\\)"
+  },
+  {
+    id:"M10", año:"Ord. 2022", tipo:"operaciones",
+    enunciado:[
+      "Sean las matrices \\(A=\\begin{pmatrix}2\\\\1\\\\a\\end{pmatrix}\\), \\(B=\\begin{pmatrix}3\\\\-1\\\\-4\\end{pmatrix}\\) y \\(C=\\begin{pmatrix}1\\\\2\\\\1\\end{pmatrix}\\).",
+      "a) Calcular, cuando sea posible, \\(C\\cdot B^t\\), \\(B^t\\cdot C\\), \\(B\\cdot C\\). (0,5 puntos)",
+      "b) Hallar \\(a\\in\\mathbb{R}\\) para que el sistema \\(xA+yB=C\\) sea compatible determinado y resolverlo. (1,5 puntos)"
+    ],
+    solucion:"a) \\(C\\cdot B^t=\\begin{pmatrix}3&-1&-4\\\\6&-2&-8\\\\3&-1&4\\end{pmatrix}\\); \\(B^t\\cdot C=(-3)\\); \\(B\\cdot C\\) no es posible. b) \\(a=-1\\). Solución: \\(x=7/5,\\;y=-3/5\\)"
+  },
+  {
+    id:"M11", año:"Ord. 2022", tipo:"ecuacion_matricial",
+    enunciado:[
+      "Dadas las matrices",
+      "$$M=\\begin{pmatrix}3&0&0\\\\2&3&0\\\\1&2&3\\end{pmatrix},\\quad N=\\begin{pmatrix}0&1&0\\\\2&0&-2\\\\0&-1&3\\end{pmatrix}$$",
+      "Calcular la matriz \\(X\\) cuadrada de orden 3 que cumple \\(M\\cdot X-N=2X\\). (2 puntos)"
+    ],
+    solucion:"\\(X=\\begin{pmatrix}0&1&0\\\\2&-2&-2\\\\-4&2&7\\end{pmatrix}\\)"
+  },
+  {
+    id:"M12", año:"Ext. 2021", tipo:"inversa",
+    enunciado:[
+      "Sea la igualdad matricial \\(M\\cdot X=N\\), donde",
+      "$$M=\\begin{pmatrix}k&2k&2\\\\-1&k&1\\\\-1&1&1\\end{pmatrix},\\quad N=\\begin{pmatrix}1&1\\\\0&1\\\\1&1\\end{pmatrix}$$",
+      "a) ¿Cuántas filas y columnas debe tener \\(X\\)? (0,5 puntos)",
+      "b) ¿Para qué valores de \\(k\\) es \\(M\\) invertible? (1 punto)",
+      "c) ¿Puede \\(M\\cdot N\\) ser invertible para algún \\(k\\)? (0,5 puntos)"
+    ],
+    solucion:"a) 3 filas y 2 columnas. b) \\(k\\neq 1\\) y \\(k\\neq -2\\). c) No es invertible para ningún \\(k\\)."
+  },
+  {
+    id:"M13", año:"Ord. 2021", tipo:"operaciones",
+    enunciado:[
+      "Demostrar que la matriz \\(M=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}\\) verifica la ecuación",
+      "$$M^2+\\lambda_1 M+\\lambda_2 I=0$$",
+      "y determinar los escalares \\(\\lambda_1\\) y \\(\\lambda_2\\) (donde \\(I\\) y \\(0\\) son las matrices identidad y cero de orden 2). (2 puntos)"
+    ],
+    solucion:"\\(\\lambda_1=-4\\) y \\(\\lambda_2=3\\)."
+  },
+  {
+    id:"M14", año:"Ext. 2020", tipo:"operaciones",
+    enunciado:[
+      "Sean las matrices \\(A=\\begin{pmatrix}1&-1\\\\2&1\\end{pmatrix}\\) y \\(B=\\begin{pmatrix}1&1\\\\4&-1\\end{pmatrix}\\).",
+      "a) Calcular \\(A\\cdot B\\) y \\(B\\cdot A\\). ¿Se cumple \\(A\\cdot B=B\\cdot A\\)? (1 punto)",
+      "b) Comprobar si es cierta la igualdad \\((A+B)^2=A^2+B^2\\). (1 punto)"
+    ],
+    solucion:"a) \\(A\\cdot B=\\begin{pmatrix}-3&2\\\\6&1\\end{pmatrix}\\); \\(B\\cdot A=\\begin{pmatrix}3&0\\\\2&-5\\end{pmatrix}\\). No se cumple. b) No se cumple."
+  },
+  {
+    id:"M15", año:"Ord. 2020", tipo:"inversa",
+    enunciado:[
+      "Dada la matriz",
+      "$$A=\\begin{pmatrix}1&-1&k\\\\2&-k&1\\\\1&-1&-1\\end{pmatrix}$$",
+      "a) Estudia los valores de \\(k\\) para los que la matriz tiene inversa. (1 punto)",
+      "b) Calcula la inversa para \\(k=1\\). (1 punto)"
+    ],
+    solucion:"a) La matriz tiene inversa cuando \\(k\\neq 2\\) y \\(k\\neq -1\\). b) \\(\\begin{pmatrix}1&-1&1\\\\2&-1&1\\\\1&-1&-1\\end{pmatrix}^{-1}=\\begin{pmatrix}-1&1&0\\\\-3/2&1&-1/2\\\\1/2&0&-1/2\\end{pmatrix}\\)"
+  },
+  {
+    id:"M16", año:"Jul. 2019", tipo:"inversa",
+    enunciado:[
+      "Dadas las matrices \\(A\\) e \\(I\\), prueba que la inversa de \\(A\\) es \\(A^{-1}=A^2-3A+3I\\):",
+      "$$A=\\begin{pmatrix}1&1&-1\\\\0&1&1\\\\0&0&1\\end{pmatrix},\\quad I=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$$",
+      "(2 puntos)"
+    ],
+    solucion:"Se demuestra verificando que \\(A^3-3A^2+3A=I\\), es decir que \\(A(A^2-3A+3I)=I\\)."
+  },
+  {
+    id:"M17", año:"Jun. 2019", tipo:"inversa",
+    enunciado:[
+      "Dada la matriz \\(A=\\begin{pmatrix}3&-1&1\\\\0&-\\lambda&-1\\end{pmatrix}\\) (de orden \\(2\\times 3\\) con parámetro \\(\\lambda\\)):",
+      "a) Halle los valores de \\(\\lambda\\) para que la matriz \\(A\\) tenga inversa. (1 punto)",
+      "b) Halle, si existe, la inversa para \\(\\lambda=1\\). (1 punto)"
+    ],
+    solucion:"a) \\(\\lambda\\neq -1\\) y \\(\\lambda\\neq 2\\). b) \\(A^{-1}=\\begin{pmatrix}3&0&1\\\\-1/2&3/2&1\\\\1/2&-3/2&-2\\end{pmatrix}\\) (nota: la matriz original es \\(3\\times 3\\))"
+  },
+  {
+    id:"M18", año:"Jul. 2018", tipo:"rango",
+    enunciado:[
+      "Sea la matriz que depende del parámetro \\(a\\in\\mathbb{R}\\):",
+      "$$A=\\begin{pmatrix}0&1&1\\\\a&0&a\\\\-2&a&0\\end{pmatrix}$$",
+      "a) Determinar el rango de \\(A\\) según los valores de \\(a\\). (1,5 puntos)",
+      "b) Para \\(a=1\\) resolver, si existe solución, la ecuación matricial \\(A\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}\\). (1 punto)"
+    ],
+    solucion:"a) Si \\(a=0\\) o \\(a=2\\) el rango es 2. Si \\(a\\neq 0\\) y \\(a\\neq 2\\) el rango es 3. b) \\(\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}-1\\\\-1\\\\2\\end{pmatrix}\\)"
+  },
+  {
+    id:"M19", año:"Jun. 2018", tipo:"inversa",
+    enunciado:[
+      "Considera las matrices",
+      "$$A=\\begin{pmatrix}-2&-2&0\\\\2&1&2\\\\0&-2&2\\end{pmatrix},\\quad B=\\begin{pmatrix}1&0&1\\\\0&1&0\\\\-1&0&1\\end{pmatrix}$$",
+      "a) Calcular \\(C=-3A+B^2\\).",
+      "b) Hallar la inversa \\(A^{-1}\\) de la matriz \\(A\\)."
+    ],
+    solucion:"a) \\(C=\\begin{pmatrix}6&6&2\\\\-6&-2&-6\\\\-2&6&-6\\end{pmatrix}\\) b) \\(A^{-1}=\\begin{pmatrix}-3/2&-1&1\\\\1&1&-1\\\\1&1&-1/2\\end{pmatrix}\\)"
+  },
+  {
+    id:"M20", año:"Jul. 2017", tipo:"inversa",
+    enunciado:[
+      "Sea la matriz \\(A=\\begin{pmatrix}1&0&1\\\\0&-1&0\\\\2&0&-1\\end{pmatrix}\\).",
+      "a) Calcular el determinante de \\(A\\). (0,5 puntos)",
+      "b) Obtener el determinante de \\(B=\\frac{1}{3}A^4\\) sin calcular previamente \\(B\\). (0,5 puntos)",
+      "c) Calcular la matriz inversa de \\(A\\). (1,5 puntos)"
+    ],
+    solucion:"a) \\(|A|=3\\). b) \\(|B|=3\\). c) \\(A^{-1}=\\frac{1}{3}\\begin{pmatrix}1&0&1\\\\0&-3&0\\\\2&0&-1\\end{pmatrix}\\)"
+  },
+  {
+    id:"M21", año:"Jun. 2017", tipo:"rango",
+    enunciado:[
+      "Considera las matrices \\(A=\\begin{pmatrix}-1\\\\1\\end{pmatrix}\\), \\(B=(1\\;-2)\\), \\(X=\\begin{pmatrix}x\\\\y\\end{pmatrix}\\).",
+      "a) Obtener la matriz \\(A\\cdot B\\) y calcular su rango.",
+      "b) Clasificar y resolver el sistema de ecuaciones \\(A\\cdot B\\cdot X=0\\)."
+    ],
+    solucion:"a) \\(A\\cdot B=\\begin{pmatrix}-1&2\\\\1&-2\\end{pmatrix}\\), rango 1. b) Sistema compatible indeterminado: \\(X=\\begin{pmatrix}2y\\\\y\\end{pmatrix},\\;y\\in\\mathbb{R}\\)"
+  }
+];
+
+const EJERCICIOS_SISTEMAS = [
+  {
+    id:"S1", año:"Ext. 2025", tipo:"sistemas",
+    enunciado:[
+      "Se considera el siguiente sistema de ecuaciones con \\(m\\in\\mathbb{R}\\):",
+      "$$\\begin{cases}mx+7y+5z=0\\\\x+my+z=3\\\\y+z=-2\\end{cases}$$",
+      "a) Discutir el sistema en función del parámetro \\(m\\). (1,5 puntos)",
+      "b) Resolver para el caso \\(m=1\\). (1 punto)"
+    ],
+    solucion:"a) Si \\(m\\neq -1\\) y \\(m\\neq 2\\): S.C.D.; si \\(m=2\\): S.C.I.; si \\(m=-1\\): S.I. b) \\(x=5,\\;y=5/2,\\;z=-9/2\\)"
+  },
+  {
+    id:"S2", año:"Ord. 2025", tipo:"sistemas",
+    enunciado:[
+      "Considera el siguiente sistema con \\(k\\in\\mathbb{R}\\):",
+      "$$\\begin{cases}x+ky+z=2+k\\\\2x-y-kz=1-k\\\\x-y-z=-1\\end{cases}$$",
+      "a) Discutir el sistema en función del parámetro \\(k\\). (1,5 puntos)",
+      "b) Resolver para el caso \\(k=1\\). (1 punto)"
+    ],
+    solucion:"a) Si \\(k\\neq 0\\) y \\(k\\neq 1\\): S.C.D.; si \\(k=0\\) o \\(k=1\\): S.C.I. b) Para \\(k=1\\): \\(x=1,\\;y=\\lambda,\\;z=2-\\lambda,\\;\\lambda\\in\\mathbb{R}\\)"
+  },
+  {
+    id:"S3", año:"Ext. 2023", tipo:"sistemas",
+    enunciado:[
+      "Discutir el sistema para los distintos valores del parámetro \\(a\\):",
+      "$$\\begin{cases}x+y+z=2a-1\\\\2x+y+az=a\\\\x+ay+z=1\\end{cases}$$",
+      "Resolver el sistema en el caso \\(a=1\\)."
+    ],
+    solucion:"Si \\(a\\neq 1\\) y \\(a\\neq 2\\): S.C.D.; si \\(a=1\\): S.C.I.; si \\(a=2\\): S.I. Para \\(a=1\\): \\(x=0,\\;y=1-\\lambda,\\;z=\\lambda,\\;\\lambda\\in\\mathbb{R}\\)"
+  },
+  {
+    id:"S4", año:"Ord. 2023", tipo:"sistemas",
+    enunciado:[
+      "Estudiar la posición relativa de los siguientes planos en función del parámetro \\(b\\):",
+      "$$\\begin{cases}x+2y-z=2\\\\x+(1+b)y-bz=2b\\\\x+by+(1+b)z=1\\end{cases}$$",
+      "(2 puntos)"
+    ],
+    solucion:"Si \\(b\\neq 0\\) y \\(b\\neq 1\\): los tres planos se cortan en un punto (S.C.D.). Si \\(b=0\\): los planos se cortan dos a dos pero no en un punto común (S.I.). Si \\(b=1\\): dos planos coincidentes que se cortan con el tercero en una recta (S.C.I.)."
+  },
+  {
+    id:"S5", año:"Ext. 2022", tipo:"sistemas",
+    enunciado:[
+      "Discutir en función del parámetro \\(a\\in\\mathbb{R}\\) el sistema:",
+      "$$\\begin{cases}4x+y-2az=a\\\\ax-y+z=0\\\\y-az=-1\\end{cases}$$",
+      "(2 puntos)"
+    ],
+    solucion:"Si \\(a\\neq 2\\): S.C.D. Si \\(a=2\\): S.I."
+  },
+  {
+    id:"S6", año:"Ext. 2021", tipo:"sistemas",
+    enunciado:[
+      "Discutir y resolver (si es posible) el siguiente sistema en función del parámetro \\(a\\in\\mathbb{R}\\):",
+      "$$\\begin{cases}ax+y=1\\\\x+ay=a\\\\ax+2y=1\\end{cases}$$",
+      "(2 puntos)"
+    ],
+    solucion:"Si \\(a\\neq -1\\) y \\(a\\neq 1\\): S.I. Si \\(a=1\\): S.C.D., solución \\(x=1,\\;y=0\\). Si \\(a=-1\\): S.C.D., solución \\(x=-1,\\;y=0\\)."
+  },
+  {
+    id:"S7", año:"Ord. 2021", tipo:"sistemas",
+    enunciado:[
+      "Discutir y resolver (si es posible) el siguiente sistema en función del parámetro \\(\\lambda\\in\\mathbb{R}\\):",
+      "$$\\begin{cases}x-y=\\lambda\\\\x-\\lambda y=\\lambda\\\\x-y=\\lambda^2\\end{cases}$$",
+      "(2 puntos)"
+    ],
+    solucion:"Si \\(\\lambda\\neq 0\\) y \\(\\lambda\\neq 1\\): S.I. Si \\(\\lambda=0\\): S.C.D., solución \\(x=y=0\\). Si \\(\\lambda=1\\): S.C.I., solución \\(x=1+t,\\;y=t,\\;t\\in\\mathbb{R}\\)."
+  },
+  {
+    id:"S8", año:"Ext. 2020", tipo:"sistemas",
+    enunciado:[
+      "a) Estudia en función del parámetro \\(\\lambda\\) el sistema: (1,25 puntos)",
+      "$$\\begin{cases}x+\\lambda+z=1\\\\x+y+\\lambda z=1\\\\x-y+z=1\\end{cases}$$",
+      "b) Resuelve el sistema (si es posible) para \\(\\lambda=1\\). (0,75 puntos)"
+    ],
+    solucion:"a) Si \\(\\lambda\\neq 1\\) y \\(\\lambda\\neq -1\\): S.C.D. Si \\(\\lambda=-1\\): S.I. Si \\(\\lambda=1\\): S.C.I. b) \\(x=1-t,\\;y=0,\\;z=t,\\;t\\in\\mathbb{R}\\)"
+  },
+  {
+    id:"S9", año:"Ord. 2020", tipo:"sistemas",
+    enunciado:[
+      "Discuta en función del parámetro \\(\\lambda\\) el siguiente sistema: (2 puntos)",
+      "$$\\begin{cases}x+\\lambda y-z=1\\\\-x+\\lambda y=\\lambda\\\\(\\lambda+3)y-2z=4\\end{cases}$$"
+    ],
+    solucion:"S.C.D. si \\(\\lambda\\neq 1\\) y \\(\\lambda\\neq 2\\). S.C.I. si \\(\\lambda=1\\) o \\(\\lambda=2\\)."
+  },
+  {
+    id:"S10", año:"Jul. 2019", tipo:"sistemas",
+    enunciado:[
+      "Discute en función del parámetro \\(a\\) el siguiente sistema: (2 puntos)",
+      "$$\\begin{cases}2x+y-az=2\\\\x+y=a+1\\\\(a+1)x+y-z=2\\end{cases}$$"
+    ],
+    solucion:"Para \\(a\\neq 1\\) y \\(a\\neq -1\\): S.C.D. Para \\(a=1\\): S.C.I. Para \\(a=-1\\): S.I."
+  },
+  {
+    id:"S11", año:"Jun. 2019", tipo:"sistemas",
+    enunciado:[
+      "Discute en función del parámetro \\(a\\) el siguiente sistema: (2 puntos)",
+      "$$\\begin{cases}3x+2y+az=1\\\\ax+y-z=2\\\\5x+3y+z=2a\\end{cases}$$"
+    ],
+    solucion:"Si \\(a\\neq 2\\) y \\(a\\neq 1/3\\): S.C.D. En los demás casos es S.I."
+  },
+  {
+    id:"S12", año:"Jun. 2018", tipo:"sistemas",
+    enunciado:[
+      "a) Discuta en función del parámetro \\(\\lambda\\) el sistema lineal: (2 puntos)",
+      "$$\\begin{cases}x+2y-z=0\\\\x+y+z=1\\\\x+y+\\lambda z=1\\end{cases}$$",
+      "b) Resuelva el sistema para \\(\\lambda=1\\). (0,5 puntos)"
+    ],
+    solucion:"a) Si \\(\\lambda\\neq 1\\): S.C.D. Si \\(\\lambda=-1\\): S.I. Si \\(\\lambda=1\\): S.C.I. b) \\(x=2-3t,\\;y=-1+2t,\\;z=t,\\;t\\in\\mathbb{R}\\)"
+  },
+  {
+    id:"S13", año:"Jul. 2017", tipo:"sistemas",
+    enunciado:[
+      "Considera el sistema de ecuaciones:",
+      "$$\\begin{cases}x+y=0\\\\x-z=1\\\\ax+by+cz=1\\end{cases}$$",
+      "Obtén valores de \\(a,b,c\\) para que:",
+      "a) El sistema sea S.C.D. b) Sea S.C.I. c) Sea S.I."
+    ],
+    solucion:"a) S.C.D. si \\(b\\neq a+c\\). b) S.C.I. si \\(b=a-1\\) y \\(c=-1\\). c) S.I. si \\(b=a+c\\) y \\(c\\neq -1\\)."
+  },
+  {
+    id:"S14", año:"Jun. 2017", tipo:"sistemas",
+    enunciado:[
+      "a) Estudie el sistema de ecuaciones: (1,5 puntos)",
+      "$$\\begin{cases}3x-5z=3\\\\3x-3y+2z=0\\\\2x-y-z=1\\end{cases}$$",
+      "b) Resuelva el sistema. (1 punto)"
+    ],
+    solucion:"a) S.C.I. b) \\(x=1+\\frac{5}{3}t,\\;y=1+\\frac{7}{3}t,\\;z=t,\\;t\\in\\mathbb{R}\\)"
+  }
+];
+
+// ── PREGUNTAS PREVIAS ──────────────────────────────────────────────────────
+
+const PREGUNTAS_PREVIAS = {
+  sistemas: {
+    titulo: "Antes de calcular — interpretación de Rouché",
+    prompt: "Hipotéticamente: <em>si el determinante de la matriz de coeficientes se anulara para un valor concreto del parámetro</em>, ¿qué significaría eso para el sistema y qué subcasos tendrías que estudiar a continuación? Explícalo antes de calcular.",
+    tipo: "abierta",
+    placeholder: "Describe qué implica que el determinante sea cero y qué debes comprobar después…"
+  },
+  rango: {
+    titulo: "Antes de calcular — método de orlado",
+    prompt: "Cuando encuentres un menor de orden 2 no nulo, ¿tendrás que calcular <em>todos</em> los menores de orden 3 posibles, o puedes calcular solo algunos para determinar el rango? ¿Cómo lo harías?",
+    tipo: "abierta",
+    placeholder: "Explica la lógica del método de orlado y cuándo puedes parar…"
+  },
+  ecuacion_matricial: {
+    titulo: "Antes de resolver — factor común en matrices",
+    prompt: "En una expresión como \\(AX + X\\), ¿puedes factorizar escribiéndola como \\((A+I)X\\)? ¿Y como \\(X(A+I)\\)? ¿Son equivalentes estas dos escrituras? Justifica antes de resolver.",
+    tipo: "abierta",
+    placeholder: "Responde: ¿(A+I)X es lo mismo que X(A+I)? ¿Por qué importa el orden?…"
+  },
+  inversa: {
+    titulo: "Antes de resolver — conceptos clave",
+    prompt: "Responde a las siguientes afirmaciones indicando si son <strong>Verdadero</strong> o <strong>Falso</strong> y justificando brevemente tu respuesta:",
+    tipo: "vf",
+    afirmaciones: [
+      { id:"vf1", texto:"Una matriz regular es aquella cuyo determinante es distinto de cero." },
+      { id:"vf2", texto:"Toda matriz cuadrada de orden \\(n\\) tiene inversa." },
+      { id:"vf3", texto:"Si \\(A\\) es singular, entonces existe \\(A^{-1}\\) tal que \\(A\\cdot A^{-1}=I\\)." },
+      { id:"vf4", texto:"Si \\(A\\) es invertible, entonces \\(\\text{rg}(A)=n\\) (orden de la matriz)." },
+      { id:"vf5", texto:"El producto de dos matrices regulares siempre es una matriz regular." }
+    ],
+    // seleccionar 3 aleatoriamente cada vez
+  }
+};
+
+// ── ESTADO ─────────────────────────────────────────────────────────────────
+
+let bloqueActual = null; // 'matrices' | 'sistemas' | 'ambos'
+let ejercicioActual = null;
+let historialChat = [];
+let fotosSubidas = [];
+let ejerciciosHechos = 0;
+let afirmacionesSeleccionadas = [];
+
+// ── BLOQUE ─────────────────────────────────────────────────────────────────
+
+function elegirBloque(bloque) {
+  bloqueActual = bloque;
+  document.querySelectorAll('.btn-bloque').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-bl-' + bloque).classList.add('active');
+  document.getElementById('videos-section').style.display = '';
+  actualizarVideos(bloque);
+  cargarEjercicio();
+}
+
+function actualizarVideos(bloque) {
+  const grid = document.getElementById('videos-grid');
+  const toggle = document.getElementById('videos-toggle');
+  let videos = [];
+  if (bloque === 'matrices' || bloque === 'ambos') {
+    videos.push(
+      {label:'① Matrices — producto (teoría)', id:'3labjlR-Zgw'},
+      {label:'② Potencias — ejercicio PAU', id:'R9GQaw-XNGg'},
+      {label:'③ Inversa — definición', id:'6QkGbZ01gKo'},
+      {label:'④ Inversa — métodos de cálculo', id:'rkhW9qBrgq0'},
+      {label:'⑤ Inversa — PAU con parámetros', id:'JtpJPxiBV84'},
+      {label:'⑥ Rango — parte 1', id:'1JJ-fR0xIsQ'},
+      {label:'⑦ Ec. matricial — PAU parte 1', id:'jaJYKrSjD5E'},
+      {label:'⑧ Sist. matriciales — PAU', id:'y3XcIHTfcT4'}
+    );
+  }
+  if (bloque === 'sistemas' || bloque === 'ambos') {
+    videos.push(
+      {label:'⑨ Sistemas — discutir con parámetros', id:'X-D9ChjntyM'},
+      {label:'⑩ Sistemas — Cramer det. e indet.', id:'f-pX-iLMwKw'}
+    );
+  }
+  toggle.innerHTML = `<svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg> 📽 Material de apoyo — ${videos.length} vídeos`;
+  grid.innerHTML = videos.map(v=>`
+    <div class="video-card">
+      <div class="video-label">${v.label}</div>
+      <iframe src="https://www.youtube.com/embed/${v.id}" allowfullscreen loading="lazy"></iframe>
+    </div>`).join('');
+}
+
+function toggleVideos() {
+  const t = document.getElementById('videos-toggle');
+  const g = document.getElementById('videos-grid');
+  t.classList.toggle('open');
+  g.classList.toggle('open');
+}
+
+// ── EJERCICIO ───────────────────────────────────────────────────────────────
+
+function cargarEjercicio() {
+  let pool;
+  if (bloqueActual === 'matrices') pool = EJERCICIOS_MATRICES;
+  else if (bloqueActual === 'sistemas') pool = EJERCICIOS_SISTEMAS;
+  else pool = [...EJERCICIOS_MATRICES, ...EJERCICIOS_SISTEMAS];
+
+  const idx = Math.floor(Math.random() * pool.length);
+  ejercicioActual = pool[idx];
+  historialChat = [];
+  fotosSubidas = [];
+
+  // Resetear UI
+  document.getElementById('ex-card').style.display = '';
+  document.getElementById('chat-area').innerHTML = '';
+  document.getElementById('input-section').style.display = 'none';
+  document.getElementById('upload-section').style.display = 'none';
+  document.getElementById('previa-section').style.display = 'none';
+  document.getElementById('photos-grid').innerHTML = '';
+  document.getElementById('btn-corregir').style.display = 'none';
+  document.getElementById('alert-limite').style.display = 'none';
+
+  // Cabecera
+  const esMatriz = ejercicioActual.tipo !== 'sistemas';
+  document.getElementById('ex-num').textContent = ejercicioActual.id;
+  document.getElementById('ex-tipo').textContent = etiquetaTipo(ejercicioActual.tipo);
+  document.getElementById('ex-año').textContent = ejercicioActual.año;
+
+  // Enunciado
+  const body = document.getElementById('ex-body');
+  body.innerHTML = ejercicioActual.enunciado.map(l => `<p>${l}</p>`).join('');
+
+  // Renderizar KaTeX
+  if (window._katexReady) renderMathInElement(body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+  else document.addEventListener('katex-ready', () => renderMathInElement(body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false}), {once:true});
+
+  // Mostrar pregunta previa si aplica
+  mostrarPreguntas();
+}
+
+function etiquetaTipo(tipo) {
+  const map = {
+    inversa: '🔍 Matriz inversa',
+    rango: '📐 Rango con parámetros',
+    ecuacion_matricial: '✏️ Ecuación matricial',
+    operaciones: '⚙️ Operaciones / Determinantes',
+    sistemas: '⚖️ Sistema con parámetros'
+  };
+  return map[tipo] || tipo;
+}
+
+// ── PREGUNTA PREVIA ─────────────────────────────────────────────────────────
+
+function mostrarPreguntas() {
+  const tipo = ejercicioActual.tipo;
+  if (!PREGUNTAS_PREVIAS[tipo]) {
+    // Sin pregunta previa: mostrar chat directamente
+    mostrarInputChat();
+    return;
+  }
+
+  const pq = PREGUNTAS_PREVIAS[tipo];
+  const sec = document.getElementById('previa-section');
+  sec.style.display = '';
+  document.getElementById('previa-title').textContent = pq.titulo;
+
+  const promptEl = document.getElementById('previa-prompt');
+  promptEl.innerHTML = pq.prompt;
+  if (window._katexReady) renderMathInElement(promptEl, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+
+  const area = document.getElementById('previa-input-area');
+  area.innerHTML = '';
+
+  document.getElementById('previa-feedback').style.display = 'none';
+  document.getElementById('btn-continuar').style.display = 'none';
+
+  if (pq.tipo === 'abierta') {
+    area.innerHTML = `<textarea class="previa-input" id="previa-textarea" placeholder="${pq.placeholder}" rows="3"></textarea>`;
+
+  } else if (pq.tipo === 'vf') {
+    // Seleccionar 3 afirmaciones al azar
+    const shuffled = [...pq.afirmaciones].sort(() => Math.random() - .5);
+    afirmacionesSeleccionadas = shuffled.slice(0, 3);
+
+    area.innerHTML = `<div class="vf-container">` + afirmacionesSeleccionadas.map((af, i) => `
+      <div class="vf-item" id="vf-item-${i}">
+        <div class="vf-enunciado">${af.texto}</div>
+        <div class="vf-options">
+          <button class="btn-vf" id="btn-v-${i}" onclick="selVF(${i},'V')">Verdadero</button>
+          <button class="btn-vf" id="btn-f-${i}" onclick="selVF(${i},'F')">Falso</button>
+        </div>
+        <textarea class="vf-justif" id="vf-justif-${i}" placeholder="¿Por qué? Justifica brevemente…" rows="2"></textarea>
+      </div>`).join('') + `</div>`;
+
+    if (window._katexReady) renderMathInElement(area, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+  }
+}
+
+function selVF(i, val) {
+  document.getElementById('btn-v-'+i).className = 'btn-vf' + (val==='V'?' selected-v':'');
+  document.getElementById('btn-f-'+i).className = 'btn-vf' + (val==='F'?' selected-f':'');
+}
+
+async function evaluarPrevia() {
+  const tipo = ejercicioActual.tipo;
+  const pq = PREGUNTAS_PREVIAS[tipo];
+  let respuestaTexto = '';
+
+  if (pq.tipo === 'abierta') {
+    const ta = document.getElementById('previa-textarea');
+    if (!ta || !ta.value.trim()) { ta && ta.focus(); return; }
+    respuestaTexto = ta.value.trim();
+  } else if (pq.tipo === 'vf') {
+    const partes = [];
+    let incompleto = false;
+    afirmacionesSeleccionadas.forEach((af, i) => {
+      const vSel = document.getElementById('btn-v-'+i).classList.contains('selected-v');
+      const fSel = document.getElementById('btn-f-'+i).classList.contains('selected-f');
+      const justif = document.getElementById('vf-justif-'+i).value.trim();
+      if (!vSel && !fSel) { incompleto = true; return; }
+      partes.push(`Afirmación ${i+1}: "${af.texto}" → Respuesta: ${vSel?'VERDADERO':'FALSO'}. Justificación: ${justif||'(sin justificación)'}.`);
+    });
+    if (incompleto) { alert('Selecciona V o F para todas las afirmaciones.'); return; }
+    respuestaTexto = partes.join('\n');
+  }
+
+  const btn = document.getElementById('btn-evaluar-previa');
+  btn.disabled = true;
+  btn.textContent = 'Evaluando…';
+
+  const fb = document.getElementById('previa-feedback');
+  fb.style.display = '';
+  fb.className = 'previa-feedback';
+  fb.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
+
+  // Construir mensaje para el worker
+  const msgSystem = `Eres una tutora de matemáticas de 2º de Bachillerato. El alumno va a responder una pregunta conceptual previa antes de resolver un ejercicio de álgebra (PAU Extremadura). Evalúa su respuesta: si es correcta, confírmala brevemente y anima a continuar. Si es parcial o incorrecta, corrige los errores concretos y explica el concepto clave. Sé directa, concisa y usa tuteo. NO des la solución del ejercicio. Responde en español.`;
+
+  let msgUser = '';
+  if (pq.tipo === 'abierta') {
+    msgUser = `Pregunta conceptual previa: "${pq.prompt.replace(/<[^>]+>/g,'')}"
+
+Respuesta del alumno: "${respuestaTexto}"
+
+Evalúa si entiende el concepto y corrige si es necesario. Responde en 3-5 líneas máximo.`;
+  } else {
+    msgUser = `El alumno ha respondido a estas afirmaciones de Verdadero/Falso sobre matrices inversas. Evalúa cada respuesta, indica si es correcta o incorrecta, y corrige brevemente los errores conceptuales. Responde en español, tuteo, máximo 6 líneas.
+
+${respuestaTexto}`;
+  }
+
+  try {
+    const res = await fetch(WORKER_URL, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        prompt_key: 'pau_algebra_previa',
+        messages:[{role:'user',content:msgUser}]
+      })
+    });
+    const data = await res.json();
+
+    if (data.error === 'limite_diario') {
+      fb.innerHTML = '⚠️ Límite diario alcanzado.';
+      document.getElementById('alert-limite').style.display = '';
+      btn.disabled = false; btn.textContent = 'Evaluar respuesta →';
+      return;
+    }
+
+    if (data.peticiones_hoy) actualizarStats(data.peticiones_hoy);
+
+    const texto = data.respuesta || '';
+    fb.style.display = '';
+    fb.className = 'previa-feedback ' + (texto.toLowerCase().includes('incorrecto')||texto.toLowerCase().includes('error')||texto.toLowerCase().includes('falso') ? 'err' : 'ok');
+    fb.innerHTML = formatearTexto(texto);
+    if (window._katexReady) renderMathInElement(fb, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+
+    document.getElementById('btn-continuar').style.display = '';
+
+  } catch(e) {
+    fb.innerHTML = '⚠️ Error de conexión.';
+  }
+  btn.disabled = false; btn.textContent = 'Evaluar respuesta →';
+}
+
+function continuarTrasPrevia() {
+  document.getElementById('previa-section').style.display = 'none';
+  mostrarInputChat();
+}
+
+function mostrarInputChat() {
+  document.getElementById('input-section').style.display = '';
+  document.getElementById('strategy-input').placeholder = 'Describe cómo vas a resolver el ejercicio…';
+  document.getElementById('strategy-input').focus();
+}
+
+// ── CHAT ────────────────────────────────────────────────────────────────────
+
+function keydownHandler(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviarMensaje(); }
+}
+
+async function enviarMensaje() {
+  const ta = document.getElementById('strategy-input');
+  const texto = ta.value.trim();
+  if (!texto) return;
+
+  ta.value = '';
+  agregarMensajeChat('alumno', texto);
+
+  historialChat.push({role:'user', content: construirMensajeConEjercicio(texto)});
+
+  const btn = document.getElementById('btn-enviar');
+  btn.disabled = true;
+
+  const loadDiv = document.createElement('div');
+  loadDiv.className = 'msg msg-ia';
+  loadDiv.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
+  document.getElementById('chat-area').appendChild(loadDiv);
+
+  try {
+    const res = await fetch(WORKER_URL, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        prompt_key: 'pau_algebra',
+        messages: historialChat
+      })
+    });
+    const data = await res.json();
+    loadDiv.remove();
+
+    if (data.error === 'limite_diario') {
+      document.getElementById('alert-limite').style.display = '';
+      btn.disabled = false; return;
+    }
+    if (data.peticiones_hoy) actualizarStats(data.peticiones_hoy);
+
+    const respuesta = data.respuesta || '';
+    historialChat.push({role:'assistant', content: respuesta});
+    agregarMensajeChat('ia', respuesta);
+
+    // Si la tutora aprueba, mostrar upload
+    if (respuesta.includes('[PREVIA:CORRECTA]') || respuesta.includes('[PREVIA:BUENA]')) {
+      mostrarUpload();
+    }
+
+  } catch(e) {
+    loadDiv.innerHTML = '⚠️ Error de conexión.';
+  }
+  btn.disabled = false;
+}
+
+function construirMensajeConEjercicio(texto) {
+  if (historialChat.length === 0) {
+    const enun = ejercicioActual.enunciado.join('\n');
+    const sol = ejercicioActual.solucion;
+    return `EJERCICIO ACTUAL (PAU Extremadura ${ejercicioActual.año}):\n${enun}\n\nSOLUCIÓN DE REFERENCIA: ${sol}\n\n---\nPlanteamiento del alumno:\n${texto}`;
+  }
+  return texto;
+}
+
+function agregarMensajeChat(rol, texto) {
+  const div = document.createElement('div');
+  div.className = rol === 'alumno' ? 'msg msg-alumno' : 'msg msg-ia';
+  div.innerHTML = formatearTexto(texto.replace(/\[PREVIA:[A-Z]+\]/g,'').trim());
+  document.getElementById('chat-area').appendChild(div);
+  if (window._katexReady) renderMathInElement(div, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+  div.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// ── UPLOAD ──────────────────────────────────────────────────────────────────
+
+function mostrarUpload() {
+  document.getElementById('upload-section').style.display = '';
+  ejerciciosHechos++;
+  document.getElementById('stat-hechos').textContent = ejerciciosHechos;
+  const pct = Math.min(ejerciciosHechos * 5, 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function onFilesSelected(e) {
+  Array.from(e.target.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = {data: ev.target.result.split(',')[1], type: file.type, preview: ev.target.result};
+      fotosSubidas.push(img);
+      renderFotos();
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = '';
+}
+
+function renderFotos() {
+  const grid = document.getElementById('photos-grid');
+  grid.innerHTML = fotosSubidas.map((f,i)=>`
+    <div class="photo-thumb">
+      <img src="${f.preview}" alt="foto ${i+1}">
+      <button class="remove-photo" onclick="quitarFoto(${i})">✕</button>
+    </div>`).join('');
+  document.getElementById('btn-corregir').style.display = fotosSubidas.length ? '' : 'none';
+}
+
+function quitarFoto(i) {
+  fotosSubidas.splice(i, 1);
+  renderFotos();
+}
+
+async function corregirFotos() {
+  if (!fotosSubidas.length) return;
+  const btn = document.getElementById('btn-corregir');
+  btn.disabled = true; btn.textContent = 'Enviando…';
+
+  const enun = ejercicioActual.enunciado.join('\n');
+  const sol = ejercicioActual.solucion;
+
+  const content = [
+    {type:'text', text:`Corrige el desarrollo completo del siguiente ejercicio PAU (Extremadura, ${ejercicioActual.año}):\n\n${enun}\n\nSolución correcta de referencia: ${sol}\n\nAnaliza el desarrollo del alumno en las imágenes adjuntas.`},
+    ...fotosSubidas.map(f => ({type:'image', source:{type:'base64', media_type:f.type, data:f.data}}))
+  ];
+
+  try {
+    const res = await fetch(WORKER_URL, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        prompt_key: 'pau_algebra',
+        messages:[...historialChat, {role:'user', content}]
+      })
+    });
+    const data = await res.json();
+    if (data.peticiones_hoy) actualizarStats(data.peticiones_hoy);
+    const resp = data.respuesta || '';
+    historialChat.push({role:'user', content:'[Foto del desarrollo]'});
+    historialChat.push({role:'assistant', content: resp});
+    agregarMensajeChat('ia', resp);
+    document.getElementById('upload-section').style.display = 'none';
+  } catch(e) {
+    alert('Error al enviar las fotos.');
+  }
+  btn.disabled = false; btn.textContent = 'Enviar para corrección →';
+}
+
+// ── NUEVO EJERCICIO ─────────────────────────────────────────────────────────
+
+function nuevoEjercicio() {
+  cargarEjercicio();
+}
+
+// ── UTILS ───────────────────────────────────────────────────────────────────
+
+function formatearTexto(txt) {
+  return txt
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\n/g,'<br>');
+}
+
+function actualizarStats(n) {
+  document.getElementById('stat-peticiones').textContent = n;
+}
+
+// ── MIC ─────────────────────────────────────────────────────────────────────
+
+let recognition = null;
+let grabando = false;
+
+function toggleMic() {
+  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    alert('Tu navegador no soporta reconocimiento de voz.'); return;
+  }
+  if (grabando) { recognition && recognition.stop(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SR();
+  recognition.lang = 'es-ES';
+  recognition.interimResults = true;
+  recognition.onstart = () => {
+    grabando = true;
+    document.getElementById('btn-mic').classList.add('grabando');
+    document.getElementById('transcribiendo').textContent = '🎙 Escuchando…';
+  };
+  recognition.onresult = e => {
+    const t = Array.from(e.results).map(r=>r[0].transcript).join('');
+    document.getElementById('strategy-input').value = t;
+    document.getElementById('transcribiendo').textContent = t;
+  };
+  recognition.onend = () => {
+    grabando = false;
+    document.getElementById('btn-mic').classList.remove('grabando');
+    document.getElementById('transcribiendo').textContent = '';
+  };
+  recognition.start();
+}
+</script>
+</body>
+</html>
